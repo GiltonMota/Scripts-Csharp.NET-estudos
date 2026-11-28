@@ -159,7 +159,7 @@ Console.WriteLine($"VALOR A PAGAR: R$ {totalPeca:F2}");*/
 
 */
 
-
+// IDADE EM DIAS
 /*int totalDias = Convert.ToInt32(Console.ReadLine());
 
 int anos = totalDias  / 365;
@@ -264,5 +264,226 @@ Console.WriteLine($"{gasolina:F3}");*/
  Console.WriteLine($"{notas1} nota(s) de R$ 1,00");
  */
 
+//CONVERSÃO DE TEMPO
+
+/*int tempo = Convert.ToInt32(Console.ReadLine());
+int hora = tempo / 3600; 
+int sobraHora = tempo %= 3600;
+int minutos = sobraHora / 60;
+int segundos = tempo %= 60;
+
+Console.WriteLine($"{hora}:{minutos}:{segundos}");*/
+
+//NOTAS E MOEDAS
+/*
+double valor = Convert.ToDouble (Console.ReadLine());
+// Multiplica por 100 e arredonda usando Math.Round e MidpointRounding.AwayFromZero para evitar erros de precisão,
+// convertendo o total para centavos em um valor inteiro (long)
+long centavos = (long)Math.Round(valor * 100, MidpointRounding.AwayFromZero);
+long[] notas = {10000, 5000, 2000, 1000, 500, 200};
+long[] moedas = {100, 50, 25, 10, 5, 1};
+Console.WriteLine("NOTAS:");
+// Vetores com os valores das notas e moedas convertidos para centavos
+foreach (long nota in notas)
+{
+    long quantidadeNotas = centavos / nota;
+    Console.WriteLine($"{quantidadeNotas} nota(s) de R$ {(nota / 100.0):F2}");
+    centavos %= nota;
+}
+Console.WriteLine("MOEDAS:");
+foreach(long moeda in moedas)
+{
+    long quantidadeMoedas = centavos / moeda;
+    Console.WriteLine($"{quantidadeMoedas} moeda(s) de R$ {(moeda / 100.0):F2}");
+    centavos %= moeda;
+}*/
+
+//PERCORRENDO LISTA COM FOREACH
+/*List<string> listaNomes = new(){"Pérola", "Ian", "Isis"};
+foreach(string item in listaNomes)
+{
+    Console.WriteLine($"Olá, {item}, você está convidado para a festa!");
+}
+
+//ACUMULAR VALORES EM VARÁVEL EXTERNA AO LOOP
+List<double> listaCompras = new(){70,50,82,100};
+double soma = 0;
+foreach(double compra in listaCompras)
+{
+    soma += compra;
+}
+double total = soma;
+Console.WriteLine($"Total: R$ {total}");*/
+
+//FILTRAR DADOS DE UMA COLEÇÃO USANDO LÓGICA CONDICIONAL
+
+/*List<int> idadeConvidados = new(){15, 18, 25, 13, 38, 30};
+foreach(int idade in idadeConvidados)
+{
+    if(idade >= 18)
+    {
+        Console.WriteLine($"{idade}");
+    }
+}*/
+
+//USAR LOOP PARA CONTAR OCORRÊNCIAS ESPECÍFICAS
+/*List<double> notasAlunos = new(){1.0, 4.5, 8.0, 7.5, 10.0, 3.2, 9.3};
+int quantidade = 0;
+foreach(double nota in notasAlunos)
+{
+    if (nota >= 7.0)
+    {
+        quantidade++;
+    }
+}
+Console.WriteLine($"{quantidade} alunos foram aprovados");*/
+
+//UTILIZAR PROPRIEDADES DOS ELEMENTOS DA LISTA DENTRO DO LOOP
+
+/*List<string> nomesCidades = new(){"Montes Claros", "São Paulo", "Uberaba", "Pompeu", "Belo Horizonte", "São João da Ponte", "Juramento", "Chuí"};
+Console.WriteLine("CIDADES COM MAIS DE 8 CARACTERES:");
+foreach(string cidade in nomesCidades)
+{
+   if(cidade.Length >= 8)
+    {
+        Console.WriteLine($"- {cidade} ({cidade.Length} caracteres - contando o espaço).");
+    }
+}
+*/
+
+//CATÁLOGO E PRODUTOS(POO)
+/*
+public class Produto
+{
+ public string? Nome { get; set; }
+ public double Preco { get; set; }
+ public void ExibirInformacoes()
+    {
+        Console.WriteLine($"Produto: {Nome} | Preço: R$ {Preco:F2}");
+    }
+}
+class Program{
+static void Main(){
+    Produto produto1 = new Produto
+    {
+        Nome = "Monitor 32 polegadas",
+        Preco = 1500.00,
+    };
+    Produto produto2 = new Produto
+    {
+        Nome = "Celular Poco-X7",
+        Preco = 2000.00
+    };
+    Produto produto3 = new Produto
+    {
+        Nome = "Climatizador Midea",
+        Preco = 930.00
+    };
+
+    Produto produto4 = new Produto
+    {
+        Nome = "Fone Blueetooth Basike",
+        Preco = 50.00
+    };
    
+    List<Produto> catalogo = new List<Produto>()
+
+    {
+      produto1,
+      produto2,
+      produto3,
+      produto4,
+
+    };
+    foreach (Produto p in catalogo)
+        {
+            p.ExibirInformacoes();
+        }
+        
+        
+        
+        }
+ }   
+    */
+
+// TESTE DE SELEÇÃO
+
+/*string valores = Console.ReadLine() ?? string.Empty;
+int[] valor = Array.ConvertAll(
+    valores.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries),
+    int.Parse);
+if ( valor[1] > valor[2] && valor[3] > valor[0] && valor[2] + valor[3] > valor[0] + valor[1] && valor[2] > 0 && valor[3] > 0 && valor[0] % 2 == 0)
+{
+    Console.WriteLine("Valores aceitos");
+}
+else 
+{
+    Console.WriteLine("Valores nao aceitos");
+}
+*/
+
+ // LANCHE
+
+/*string[] cardapio = Console.ReadLine()?.Split(' ', StringSplitOptions.RemoveEmptyEntries) ?? Array.Empty<string>();
+int codigo = int.Parse(cardapio[0]);
+int quantidade = int.Parse(cardapio[1]);
+double valor = 0.0;
+if( codigo == 1)
+{
+    valor = 4.00;
+}else if(codigo == 2)
+{
+    valor = 4.50;
+} else if( codigo == 3)
+{
+    valor = 5.00;
+} else if (codigo == 4)
+{
+    valor = 2.00;
+} else if(codigo == 5)
+{
+    valor = 1.50;
+}
+else
+{
+    Console.WriteLine("Código inválido");
+}
+Console.WriteLine($"Total: R$ {quantidade * valor:F2}");*/
+
+//MÉDIA PONDERADA
+
+string[] notaAluno = Console.ReadLine()?.Split( ' ', StringSplitOptions.RemoveEmptyEntries) ?? Array.Empty<string>();
+double n1 = double.Parse(notaAluno[0]) * 2;
+double n2 = double.Parse(notaAluno[1]) * 3;
+double n3 = double.Parse(notaAluno[2]) * 4;
+double n4 = double.Parse(notaAluno[3]) * 1;
+
+double mediaFinal =  (n1 + n2 + n3 + n4) / 10;
+
+Console.WriteLine($"Media: {mediaFinal:F1}");
+if (mediaFinal >= 7.0)
+{
+    Console.WriteLine("Aluno Aprovado.");
+} else if(mediaFinal < 5.0)
+{
+    Console.WriteLine("Aluno Reprovado.");
+}else if(mediaFinal >= 5.0 && mediaFinal <= 6.9)
+{
+    Console.WriteLine("Aluno em Exame.");
+}
+double notaExame = double.Parse(Console.ReadLine()?? string.Empty);
+Console.WriteLine($"Nota do Exame: {notaExame:F1}");
+double mediaRecalc = (notaExame + mediaFinal) / 2;
+if(mediaRecalc >= 5.0)
+{
+    Console.WriteLine("Aluno aprovado.");
+    Console.WriteLine($"Media final: {mediaRecalc:F1}");
+}
+else
+{
+    Console.WriteLine("Aluno reprovado");
+    Console.WriteLine($"Media final: {mediaRecalc}");
+}
+
+
 
